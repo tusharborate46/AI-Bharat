@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. COLOR VARIABLES --- */
+        :root {
+            /* Light Mode */
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-input: #F1F5F9;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --accent-glow: rgba(37, 99, 235, 0.1); 
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg-body: #0F172A;
+            --bg-card: #1E293B;
+            --bg-input: #334155;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border: #334155;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --accent-glow: rgba(59, 130, 246, 0.15);
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- 2. GLOBAL STYLES --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* --- 3. NAVBAR --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--primary); }
+
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: var(--shadow);
+        }
+        .theme-toggle:hover { background: var(--bg-input); }
+
+        /* --- 4. HEADER --- */
+        header {
+            text-align: center;
+            padding: 3rem 1rem 4rem 1rem;
+        }
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- 5. GRID LAYOUT (FIXED GAP ISSUE) --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            /* THIS IS THE FIX: Prevents cards from stretching to match height */
+            align-items: start; 
+        }
+
+        /* --- 6. CARDS --- */
+        .box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .box:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+        .box h2 {
+            font-size: 1.25rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-main);
+        }
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-glow);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* --- 7. INPUTS --- */
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        textarea, input, select {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            box-sizing: border-box;
+            transition: 0.2s;
+            resize: none;
+            /* Removed large margin-bottom to keep it tight */
+            margin-bottom: 0.5rem; 
+        }
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            background: var(--bg-card);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* --- 8. BUTTONS --- */
+        button.action-btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--text-main);
+            color: var(--bg-body);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            /* Fixed margin to remove the gap */
+            margin-top: 1.5rem; 
+        }
+        [data-theme="dark"] button.action-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+        button.action-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.01);
+        }
+
+        /* --- 9. OUTPUT AREA --- */
+        .output-area {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-input);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            display: none; 
+        }
+        .output-area.visible {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-layer-group"></i> ContentStudio
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <i class="fas fa-moon" id="themeIcon"></i> 
+            <span id="themeText">Dark Mode</span>
+        </button>
+    </nav>
+
+    <header>
+        <h1>Your AI Creative Partner</h1>
+        <p>Generate blogs, captions, and strategies in seconds.</p>
+    </header>
+
+    <div class="container">
+
+        <div class="box">
+            <h2><div class="icon-box"><i class="fas fa-pen-nib"></i></div> Blog Writer</h2>
+            <label>Topic</label>
+            <textarea id="contentInput" style="height: 100px;" placeholder="e.g. The Future of Renewable Energy"></textarea>
+            <button class="action-btn" onclick="simulateAI('contentInput', 'contentOutput', 'Drafting Article...')">
+                <i class="fas fa-magic"></i> Generate Draft
+            </button>
+            <div id="contentOutput" class="output-area"></div>
+        </div>
+
+        <div class="box">
+            <h2><div class="icon-box"><i class="fas fa-compress-alt"></i></div> Summarizer</h2>
+            <label>Long Text</label>
+            <textarea id="summaryInput" style="height: 100px;" placeholder="Paste your article here..."></textarea>
+            <button class="action-btn" onclick="simulateAI('summaryInput', 'summaryOutput', 'Analyzing Text...')">
+                <i class="fas fa-list-ul"></i> Summarize
+            </button>
+            <div id="summaryOutput" class="output-area"></div>
+        </div>
+
+        <div class="box">
+            <h2><div class="icon-box"><i class="fas fa-hashtag"></i></div> Caption Generator</h2>
+            <label>Post Topic</label>
+            <input type="text" id="captionInput" placeholder="e.g. Coffee at sunrise">
+            <button class="action-btn" onclick="simulateAI('captionInput', 'captionOutput', 'Crafting Caption...')">
+                <i class="fab fa-instagram"></i> Create Caption
+            </button>
+            <div id="captionOutput" class="output-area"></div>
+        </div>
+
+        <div class="box">
+            <h2><div class="icon-box"><i class="fas fa-calendar-check"></i></div> Strategy Planner</h2>
+            <label>Platform</label>
+            <select id="platform">
+                <option>Instagram</option>
+                <option>LinkedIn</option>
+                <option>Twitter / X</option>
+                <option>YouTube</option>
+            </select>
+            <button class="action-btn" onclick="simulateAI('platform', 'planOutput', 'Building Schedule...')">
+                <i class="fas fa-rocket"></i> Plan Content
+            </button>
+            <div id="planOutput" class="output-area"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- THEME TOGGLE ---
+        const html = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateThemeUI(savedTheme);
+
+        function toggleTheme() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeUI(newTheme);
+        }
+
+        function updateThemeUI(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+                themeText.innerText = 'Light Mode';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeText.innerText = 'Dark Mode';
+            }
+        }
+
+        // --- BACKEND CONNECTION ---
+        async function simulateAI(inputId, outputId, loadingText) {
+            const inputElement = document.getElementById(inputId);
+            const inputVal = inputElement.value;
+            const outputBox = document.getElementById(outputId);
+            const button = inputElement.nextElementSibling; 
+
+            if (!inputVal && inputId !== 'platform') {
+                alert("Please enter some text first.");
+                return;
+            }
+
+            const originalBtnContent = button.innerHTML;
+            button.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${loadingText}`;
+            button.disabled = true;
+            outputBox.classList.remove('visible');
+            outputBox.innerText = "";
+
+            let endpoint = '';
+            let payload = {};
+
+            if (outputId === 'contentOutput') {
+                endpoint = '/api/create';
+                payload = { topic: inputVal };
+            } else if (outputId === 'summaryOutput') {
+                endpoint = '/api/summarize';
+                payload = { text: inputVal };
+            } else if (outputId === 'captionOutput') {
+                endpoint = '/api/caption';
+                payload = { topic: inputVal };
+            } else if (outputId === 'planOutput') {
+                endpoint = '/api/plan';
+                payload = { platform: inputVal };
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3000${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (data.result) {
+                    outputBox.classList.add('visible');
+                    outputBox.innerText = data.result; 
+                } else {
+                    outputBox.innerText = "Error: " + (data.error || "Unknown error");
+                    outputBox.classList.add('visible');
+                }
+
+            } catch (error) {
+                outputBox.innerText = "Error: Could not connect to server. Is Node running?";
+                outputBox.classList.add('visible');
+            } finally {
+                button.innerHTML = originalBtnContent;
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
